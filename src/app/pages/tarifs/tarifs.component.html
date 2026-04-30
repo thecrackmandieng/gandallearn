@@ -1,0 +1,24 @@
+<section class="page-section conteneur">
+  <div class="entete-page">
+    <span>Modele economique</span>
+    <h1>Un acces progressif entre freemium, abonnement et certification.</h1>
+    <p>
+      Le modele est pense pour permettre une entree simple, puis une montee en valeur grace aux labs, projets et certifications.
+    </p>
+  </div>
+
+  <div class="grille-tarifs">
+    @for (formule of catalogue.formules; track formule.nom) {
+      <article class="carte-tarif" [class.mise-en-avant]="formule.miseEnAvant">
+        <h2>{{ formule.nom }}</h2>
+        <p class="prix">{{ formule.prix }}</p>
+        <p>{{ formule.description }}</p>
+        <ul>
+          @for (avantage of formule.avantages; track avantage) {
+            <li>{{ avantage }}</li>
+          }
+        </ul>
+      </article>
+    }
+  </div>
+</section>

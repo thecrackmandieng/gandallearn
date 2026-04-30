@@ -1,0 +1,8 @@
+<aside class="barre-laterale">
+  <p class="titre">{{ titre }}</p>
+  <nav>
+    @for (lien of liens; track lien.route) {
+      <a [routerLink]="lien.route" routerLinkActive="actif">{{ lien.label }}</a>
+    }
+  </nav>
+</aside>

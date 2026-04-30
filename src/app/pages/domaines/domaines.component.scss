@@ -1,0 +1,48 @@
+.page-section {
+  padding: 3rem 0 4rem;
+}
+
+.entete-page {
+  max-width: 780px;
+  margin-bottom: 2rem;
+}
+
+.entete-page span {
+  color: var(--couleur-accent);
+  text-transform: uppercase;
+  letter-spacing: 0.12em;
+  font-size: 0.82rem;
+}
+
+.entete-page h1 {
+  font-size: clamp(2.2rem, 4.5vw, 4rem);
+  line-height: 1.05;
+  margin: 0.8rem 0 1rem;
+}
+
+.entete-page p,
+.carte-domaine p,
+.carte-domaine li {
+  color: var(--couleur-texte-secondaire);
+  line-height: 1.7;
+}
+
+.grille-domaines {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 1rem;
+}
+
+.carte-domaine {
+  padding: 1.6rem;
+  border-radius: var(--rayon-grand);
+  border: 1px solid var(--couleur-bordure);
+  background: var(--couleur-surface);
+  box-shadow: var(--ombre-carte);
+}
+
+@media (max-width: 960px) {
+  .grille-domaines {
+    grid-template-columns: 1fr;
+  }
+}

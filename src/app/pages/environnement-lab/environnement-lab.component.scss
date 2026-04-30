@@ -1,0 +1,269 @@
+.page-lab {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) 24rem;
+  min-height: calc(100vh - 6rem);
+}
+
+.zone-lab {
+  display: flex;
+  flex-direction: column;
+  background: #0a0e17;
+}
+
+.entete-lab,
+.barre-controles,
+.barre-droite {
+  background: #ffffff;
+}
+
+.entete-lab {
+  padding: 1.5rem;
+  border-bottom: 1px solid #e2e8f0;
+}
+
+.retour {
+  display: inline-flex;
+  margin-bottom: 1rem;
+  color: #06b6d4;
+  font-weight: 600;
+}
+
+.haut-entete {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 1rem;
+  flex-wrap: wrap;
+}
+
+.haut-entete h1 {
+  margin: 0 0 0.4rem;
+  color: #0f172a;
+}
+
+.haut-entete p {
+  margin: 0;
+  color: #64748b;
+}
+
+.actions-entete {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+}
+
+.statut {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  padding: 0.45rem 0.8rem;
+  border-radius: 999px;
+  font-size: 0.9rem;
+  font-weight: 700;
+}
+
+.statut.en-cours {
+  background: rgba(34, 197, 94, 0.15);
+  color: #16a34a;
+}
+
+.statut.arrete {
+  background: #f1f5f9;
+  color: #64748b;
+}
+
+.statut.complete {
+  background: rgba(6, 182, 212, 0.15);
+  color: #0891b2;
+}
+
+.point {
+  width: 0.55rem;
+  height: 0.55rem;
+  border-radius: 999px;
+  background: currentColor;
+}
+
+.bouton-reset {
+  width: 2.5rem;
+  height: 2.5rem;
+  border: 1px solid #e2e8f0;
+  border-radius: 12px;
+  background: #fff;
+  cursor: pointer;
+}
+
+.terminal {
+  flex: 1;
+  padding: 1.5rem;
+  overflow: auto;
+  font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+  font-size: 0.95rem;
+  color: #e0e7ff;
+}
+
+.lignes-terminal {
+  display: grid;
+  gap: 0.25rem;
+}
+
+.ligne.erreur {
+  color: #f87171;
+}
+
+.cyan { color: #06b6d4; }
+.gris { color: #9ca3af; }
+.bleu { color: #0ea5e9; }
+
+.ligne-commande {
+  display: flex;
+  align-items: center;
+  gap: 0.15rem;
+  margin-top: 0.25rem;
+}
+
+.ligne-commande input {
+  flex: 1;
+  border: 0;
+  background: transparent;
+  color: #e0e7ff;
+  outline: none;
+  font: inherit;
+}
+
+.curseur {
+  width: 0.55rem;
+  height: 1.1rem;
+  background: #06b6d4;
+  opacity: 0;
+}
+
+.curseur.visible {
+  opacity: 1;
+}
+
+.barre-controles {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+  flex-wrap: wrap;
+  padding: 1rem 1.25rem;
+  border-top: 1px solid #e2e8f0;
+}
+
+.actions-lab {
+  display: flex;
+  gap: 0.75rem;
+  flex-wrap: wrap;
+}
+
+.demarrer,
+.arreter,
+.soumettre {
+  min-height: 44px;
+  padding: 0.75rem 1rem;
+  border: 0;
+  border-radius: 12px;
+  color: #fff;
+  font-weight: 700;
+  cursor: pointer;
+}
+
+.demarrer { background: #16a34a; }
+.arreter { background: #dc2626; }
+.soumettre { width: 100%; background: #06b6d4; }
+
+.temps {
+  color: #64748b;
+  font-size: 0.92rem;
+}
+
+.barre-droite {
+  border-left: 1px solid #e2e8f0;
+  overflow: auto;
+}
+
+.bloc-sidebar,
+.tache,
+.bloc-submit {
+  border-bottom: 1px solid #e2e8f0;
+}
+
+.bloc-sidebar,
+.bloc-submit {
+  padding: 1.5rem;
+}
+
+.bloc-sidebar h2,
+.bloc-sidebar h3 {
+  margin: 0 0 0.5rem;
+  color: #0f172a;
+}
+
+.bloc-sidebar p {
+  margin: 0;
+  color: #64748b;
+}
+
+.liste-taches {
+  display: grid;
+  gap: 1rem;
+  padding: 1rem;
+}
+
+.tache {
+  display: flex;
+  align-items: flex-start;
+  gap: 0.8rem;
+  padding: 1rem;
+  border: 1px solid #e2e8f0;
+  border-radius: 14px;
+  background: #fff;
+}
+
+.icone-tache {
+  padding-top: 0.1rem;
+}
+
+.terminee {
+  color: #06b6d4;
+  font-weight: 800;
+}
+
+.non-terminee {
+  display: inline-flex;
+  width: 1rem;
+  height: 1rem;
+  border: 2px solid #94a3b8;
+  border-radius: 999px;
+}
+
+.texte-tache {
+  color: #0f172a;
+}
+
+.texte-tache.barree {
+  color: #64748b;
+  text-decoration: line-through;
+}
+
+.indices .liste-indices {
+  color: #64748b;
+  font-size: 0.92rem;
+}
+
+.indices p {
+  margin-bottom: 0.6rem;
+}
+
+@media (max-width: 1100px) {
+  .page-lab {
+    grid-template-columns: 1fr;
+  }
+
+  .barre-droite {
+    border-left: 0;
+    border-top: 1px solid #e2e8f0;
+  }
+}

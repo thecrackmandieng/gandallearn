@@ -1,0 +1,25 @@
+.carte {
+  padding: 1.2rem;
+  border-radius: var(--rayon-moyen);
+  border: 1px solid var(--couleur-bordure);
+  background: var(--couleur-surface);
+}
+
+.ligne {
+  display: flex;
+  justify-content: space-between;
+  gap: 1rem;
+  margin-bottom: 0.7rem;
+}
+
+.barre {
+  height: 10px;
+  border-radius: 999px;
+  background: rgba(255, 255, 255, 0.08);
+}
+
+.barre-remplie {
+  height: 100%;
+  border-radius: inherit;
+  background: linear-gradient(90deg, var(--couleur-accent), #67e8f9);
+}

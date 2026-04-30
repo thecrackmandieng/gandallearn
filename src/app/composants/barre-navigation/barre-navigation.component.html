@@ -1,0 +1,22 @@
+<header class="en-tete">
+  <div class="conteneur barre">
+    <a class="marque" routerLink="/">
+      <span class="logo-bouclier">🛡️</span>
+      <span class="bloc-marque">
+        <span class="nom">GandalLearn</span>
+        <span class="baseline">Académie de Sécurité</span>
+      </span>
+    </a>
+    <nav class="navigation-principale">
+      @for (lien of liens; track lien.route) {
+        <a [routerLink]="lien.route" routerLinkActive="actif" [routerLinkActiveOptions]="{ exact: lien.route === '/' }">
+          {{ lien.label }}
+        </a>
+      }
+    </nav>
+    <div class="actions-navigation">
+      <a class="lien-connexion" routerLink="/connexion">Se connecter</a>
+      <a class="bouton-navigation" routerLink="/inscription">Commencer gratuitement</a>
+    </div>
+  </div>
+</header>

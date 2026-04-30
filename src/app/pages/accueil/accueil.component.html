@@ -1,0 +1,231 @@
+<div class="landing">
+  <section class="hero">
+    <div class="hero-decor hero-decor-gauche"></div>
+    <div class="hero-decor hero-decor-droite"></div>
+    <div class="grille-fond"></div>
+
+    <div class="conteneur hero-contenu">
+      <div class="hero-centre">
+        <div class="badge-lancement">
+          <span class="point-actif"></span>
+          <span>Plateforme v2.0 - Nouvelle génération d'apprentissage</span>
+        </div>
+
+        <h1>Votre académie de cybersécurité</h1>
+        <p class="hero-description">
+          Formation pratique, labs interactifs et certifications professionnelles. Devenez expert en sécurité informatique avec GandalLearn.
+        </p>
+
+        <div class="actions-hero">
+          <a class="bouton-primaire" routerLink="/inscription">Commencer maintenant</a>
+          <a class="bouton-secondaire" routerLink="/formations">Explorer les cours</a>
+        </div>
+
+        <div class="badges-confiance">
+          @for (badge of badgesConfiance; track badge) {
+            <div class="badge-confiance">
+              <span class="icone-check">✓</span>
+              <span>{{ badge }}</span>
+            </div>
+          }
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="conteneur">
+      <div class="entete-section centre">
+        <h2>Choisissez votre parcours de formation</h2>
+        <p>3 domaines principaux pour maîtriser l'infrastructure et la sécurité IT</p>
+      </div>
+
+      <div class="grille-parcours">
+        @for (parcours of parcours; track parcours.titre) {
+          <article class="carte-parcours">
+            <div class="bandeau-parcours" [style.--couleur-parcours]="parcours.couleur">
+              <div class="icone-parcours">{{ parcours.emoji }}</div>
+              <h3>{{ parcours.titre }}</h3>
+              <p>{{ parcours.sousTitre }}</p>
+            </div>
+
+            <div class="contenu-parcours">
+              <div class="liste-points">
+                @for (point of parcours.points; track point.titre) {
+                  <div class="point-parcours">
+                    <span class="icone-check" [style.color]="parcours.couleur">✓</span>
+                    <div>
+                      <div class="titre-point">{{ point.titre }}</div>
+                      <div class="description-point">{{ point.description }}</div>
+                    </div>
+                  </div>
+                }
+              </div>
+
+              <div class="bas-parcours">
+                <div class="meta-cours">{{ parcours.cours }}</div>
+                <a class="bouton-carte" [style.background]="parcours.couleur" [routerLink]="parcours.route">
+                  Explorer ce parcours
+                </a>
+              </div>
+            </div>
+          </article>
+        }
+      </div>
+    </div>
+  </section>
+
+  <section class="section section-grise">
+    <div class="conteneur">
+      <div class="entete-section centre">
+        <h2>Pourquoi choisir GandalLearn ?</h2>
+        <p>Une plateforme complète pour devenir expert en cybersécurité</p>
+      </div>
+
+      <div class="grille-fonctionnalites">
+        @for (fonctionnalite of fonctionnalites; track fonctionnalite.titre) {
+          <article class="carte-fonctionnalite">
+            <div class="icone-fonctionnalite" [style.color]="fonctionnalite.couleur">
+              {{ fonctionnalite.emoji }}
+            </div>
+            <h3>{{ fonctionnalite.titre }}</h3>
+            <p>{{ fonctionnalite.description }}</p>
+          </article>
+        }
+      </div>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="conteneur">
+      <div class="entete-section centre">
+        <h2>Parcours adaptés à tous les niveaux</h2>
+        <p>De débutant à expert, progressez à votre rythme</p>
+      </div>
+
+      <div class="tableau-wrapper">
+        <table class="tableau-parcours">
+          <thead>
+            <tr>
+              <th>Parcours</th>
+              <th>Niveau requis</th>
+              <th>Durée moyenne</th>
+              <th>Certifications</th>
+              <th>Action</th>
+            </tr>
+          </thead>
+          <tbody>
+            @for (ligne of comparatifs; track ligne.titre) {
+              <tr>
+                <td>
+                  <div class="cellule-parcours">
+                    <span class="emoji">{{ ligne.emoji }}</span>
+                    <div>
+                      <div class="titre-ligne">{{ ligne.titre }}</div>
+                      <div class="sous-titre-ligne">{{ ligne.sousTitre }}</div>
+                    </div>
+                  </div>
+                </td>
+                <td>
+                  <span class="pastille-niveau" [style.color]="ligne.couleur" [style.background]="ligne.couleur + '1a'">
+                    {{ ligne.niveau }}
+                  </span>
+                </td>
+                <td>{{ ligne.duree }}</td>
+                <td>{{ ligne.certifications }}</td>
+                <td>
+                  <a class="lien-action" routerLink="/formations">Commencer →</a>
+                </td>
+              </tr>
+            }
+          </tbody>
+        </table>
+      </div>
+
+      <div class="badge-certification">
+        <span>🏆</span>
+        <span><strong>Toutes nos certifications</strong> sont reconnues par l'industrie</span>
+      </div>
+    </div>
+  </section>
+
+  <section class="section section-statistiques">
+    <div class="conteneur">
+      <div class="grille-statistiques">
+        @for (statistique of statistiques; track statistique.libelle) {
+          <article class="carte-statistique">
+            <div class="valeur-statistique">{{ statistique.valeur }}</div>
+            <div class="libelle-statistique">{{ statistique.libelle }}</div>
+            <div class="sous-libelle-statistique">{{ statistique.sousLibelle }}</div>
+          </article>
+        }
+      </div>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="conteneur">
+      <div class="entete-section centre">
+        <h2>Trouvez votre parcours idéal</h2>
+        <p>Selon vos objectifs de carrière</p>
+      </div>
+
+      <div class="grille-metiers">
+        @for (metier of metiers; track metier.titre) {
+          <article class="carte-metier">
+            <div class="icone-metier" [style.background]="metier.couleur + '1a'">{{ metier.emoji }}</div>
+            <h3>{{ metier.titre }}</h3>
+            <p>{{ metier.description }}</p>
+            <div class="liste-metier">
+              <div><span class="point" [style.background]="metier.couleur"></span>Parcours : {{ metier.parcours }}</div>
+              <div><span class="point" [style.background]="metier.couleur"></span>Salaire moyen : {{ metier.salaire }}</div>
+              <div><span class="point" [style.background]="metier.couleur"></span>Demande : {{ metier.demande }}</div>
+            </div>
+          </article>
+        }
+      </div>
+    </div>
+  </section>
+
+  <section class="section section-grise">
+    <div class="conteneur">
+      <div class="entete-section centre">
+        <h2>Ils nous font confiance</h2>
+        <p>Découvrez les témoignages de nos étudiants</p>
+      </div>
+
+      <div class="grille-temoignages">
+        @for (temoignage of temoignages; track temoignage.nom) {
+          <article class="carte-temoignage">
+            <div class="en-tete-temoignage">
+              <div class="avatar">{{ temoignage.avatar }}</div>
+              <div>
+                <div class="nom">{{ temoignage.nom }}</div>
+                <div class="role">{{ temoignage.role }}</div>
+              </div>
+            </div>
+            <p>"{{ temoignage.texte }}"</p>
+          </article>
+        }
+      </div>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="conteneur">
+      <div class="bloc-cta">
+        <div class="halo-cta"></div>
+        <div class="contenu-cta">
+          <h2>Prêt à devenir expert en cybersécurité ?</h2>
+          <p>
+            Rejoignez des milliers de professionnels qui ont transformé leur carrière avec GandalLearn. Commencez gratuitement dès aujourd'hui.
+          </p>
+          <div class="actions-hero">
+            <a class="bouton-blanc" routerLink="/inscription">Commencer gratuitement</a>
+            <a class="bouton-transparent" routerLink="/formations">Voir les cours</a>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+</div>

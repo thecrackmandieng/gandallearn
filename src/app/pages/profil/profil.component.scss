@@ -1,0 +1,229 @@
+.page-profil {
+  display: grid;
+  gap: 1.5rem;
+}
+
+.entete h1 {
+  margin: 0 0 0.5rem;
+  color: #0f172a;
+}
+
+.entete p {
+  margin: 0;
+  color: #64748b;
+}
+
+.grille-principale {
+  display: grid;
+  grid-template-columns: minmax(280px, 0.95fr) minmax(0, 1.7fr);
+  gap: 1.5rem;
+}
+
+.colonne-gauche,
+.colonne-droite {
+  display: grid;
+  gap: 1.5rem;
+}
+
+.carte {
+  padding: 1.5rem;
+  border: 1px solid #e2e8f0;
+  border-radius: 20px;
+  background: #fff;
+  box-shadow: 0 10px 30px rgba(15, 23, 42, 0.05);
+}
+
+.en-tete-profil {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+  margin-bottom: 1.5rem;
+}
+
+.avatar {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 6rem;
+  height: 6rem;
+  margin-bottom: 1rem;
+  border-radius: 999px;
+  background: linear-gradient(135deg, #06b6d4, #0ea5e9);
+  color: #fff;
+  font-size: 2.2rem;
+  box-shadow: 0 0 30px rgba(6, 182, 212, 0.25);
+}
+
+.en-tete-profil h2 {
+  margin: 0 0 0.25rem;
+  color: #0f172a;
+}
+
+.en-tete-profil p {
+  margin: 0;
+  color: #64748b;
+}
+
+.infos {
+  display: grid;
+  gap: 0.9rem;
+  color: #64748b;
+  font-size: 0.95rem;
+}
+
+.bouton-secondaire {
+  width: 100%;
+  min-height: 44px;
+  margin-top: 1.5rem;
+  border: 1px solid #e2e8f0;
+  border-radius: 12px;
+  background: #fff;
+  color: #0f172a;
+  font-weight: 700;
+  cursor: pointer;
+}
+
+.bloc-stats h3,
+.carte h3 {
+  margin: 0 0 1rem;
+  color: #0f172a;
+}
+
+.liste-stats,
+.liste-objectifs {
+  display: grid;
+  gap: 0.9rem;
+}
+
+.ligne-stat,
+.ligne-objectif,
+.entete-objectifs {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+}
+
+.gauche-stat {
+  display: flex;
+  align-items: center;
+  gap: 0.8rem;
+}
+
+.libelle {
+  color: #64748b;
+  font-size: 0.95rem;
+}
+
+.graphique {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 1rem;
+  min-height: 16rem;
+  align-items: end;
+}
+
+.colonne-graphique {
+  display: grid;
+  justify-items: center;
+  gap: 0.55rem;
+}
+
+.barre-wrapper {
+  display: flex;
+  align-items: end;
+  width: 100%;
+  max-width: 3.2rem;
+  height: 12rem;
+  border-radius: 18px 18px 0 0;
+  background: #f1f5f9;
+  overflow: hidden;
+}
+
+.barre {
+  width: 100%;
+  border-radius: 18px 18px 0 0;
+  background: #06b6d4;
+}
+
+.mois {
+  color: #0f172a;
+  font-weight: 600;
+}
+
+.heures {
+  color: #64748b;
+  font-size: 0.88rem;
+}
+
+.grille-realisations {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 1rem;
+}
+
+.realisation {
+  display: flex;
+  gap: 0.9rem;
+  padding: 1rem;
+  border: 1px solid #e2e8f0;
+  border-radius: 14px;
+  background: #f8fafc;
+}
+
+.icone-realisation {
+  font-size: 1.8rem;
+  line-height: 1;
+}
+
+.realisation h4 {
+  margin: 0 0 0.25rem;
+  color: #0f172a;
+  font-size: 0.95rem;
+}
+
+.realisation p {
+  margin: 0;
+  color: #64748b;
+  font-size: 0.85rem;
+}
+
+.lien {
+  border: 0;
+  background: transparent;
+  color: #06b6d4;
+  font-weight: 700;
+  cursor: pointer;
+}
+
+.pourcentage {
+  color: #06b6d4;
+  font-weight: 700;
+}
+
+.barre-progression {
+  height: 8px;
+  overflow: hidden;
+  border-radius: 999px;
+  background: #f1f5f9;
+}
+
+.barre-remplie {
+  height: 100%;
+  border-radius: inherit;
+  background: linear-gradient(90deg, #06b6d4, #0ea5e9);
+}
+
+@media (max-width: 1100px) {
+  .grille-principale {
+    grid-template-columns: 1fr;
+  }
+}
+
+@media (max-width: 760px) {
+  .graphique,
+  .grille-realisations {
+    grid-template-columns: 1fr;
+  }
+}

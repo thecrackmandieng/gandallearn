@@ -1,0 +1,115 @@
+<div class="lecteur-page">
+  <section class="zone-principale">
+    <div class="entete-lecteur">
+      <a class="retour" routerLink="/formations">← Retour aux cours</a>
+      <h1>Fondamentaux de la sécurité réseau</h1>
+      <div class="ligne-progression">
+        <div class="barre-progression">
+          <div class="barre-remplie" [style.width.%]="progression()"></div>
+        </div>
+        <span>{{ progression() }}% Complété</span>
+      </div>
+    </div>
+
+    <div class="zone-video">
+      <div class="calque-video"></div>
+      <div class="contenu-video">
+        <button type="button" class="bouton-lecture">▶</button>
+        <p class="titre-video">Techniques de scan réseau</p>
+        <p class="duree-video">22:15</p>
+      </div>
+    </div>
+
+    <div class="zone-onglets">
+      <div class="barre-onglets">
+        <button type="button" [class.actif]="ongletActif() === 'apercu'" (click)="definirOnglet('apercu')">
+          📄 Aperçu
+        </button>
+        <button type="button" [class.actif]="ongletActif() === 'ressources'" (click)="definirOnglet('ressources')">
+          📎 Ressources
+        </button>
+        <button type="button" [class.actif]="ongletActif() === 'lab'" (click)="definirOnglet('lab')">
+          🧪 Lab pratique
+        </button>
+      </div>
+
+      <div class="contenu-onglet">
+        @if (ongletActif() === 'apercu') {
+          <div class="bloc-texte">
+            <h2>Aperçu de la leçon</h2>
+            <p>
+              Dans cette leçon, vous apprendrez diverses techniques de scan réseau utilisées dans les évaluations de sécurité.
+              Nous couvrirons le scan de ports, l’énumération de services et l’empreinte OS avec des outils standards.
+            </p>
+
+            <div class="objectifs">
+              <h3>Objectifs d'apprentissage</h3>
+              <ul>
+                <li>Comprendre les différents types de scans réseau</li>
+                <li>Maîtriser les techniques de scan Nmap</li>
+                <li>Identifier les services et vulnérabilités</li>
+              </ul>
+            </div>
+          </div>
+        }
+
+        @if (ongletActif() === 'ressources') {
+          <div class="bloc-texte">
+            <h2>Ressources du cours</h2>
+            <div class="liste-ressources">
+              @for (ressource of ['Slides de la leçon (PDF)', 'Guide du lab', 'Aide-mémoire Nmap', 'Lectures complémentaires']; track ressource) {
+                <div class="ressource">
+                  <div class="gauche-ressource">
+                    <span>📄</span>
+                    <span>{{ ressource }}</span>
+                  </div>
+                  <span class="telecharger">Télécharger</span>
+                </div>
+              }
+            </div>
+          </div>
+        }
+
+        @if (ongletActif() === 'lab') {
+          <div class="bloc-texte">
+            <div class="entete-lab">
+              <h2>Environnement de lab pratique</h2>
+              <a class="bouton-lab" [routerLink]="['/apprenant/environnement-lab', idCours()]">Lancer le lab</a>
+            </div>
+            <p>
+              Pratiquez ce que vous avez appris dans un environnement sûr et isolé. Complétez des exercices pratiques
+              pour renforcer votre compréhension des techniques de scan réseau.
+            </p>
+          </div>
+        }
+      </div>
+    </div>
+  </section>
+
+  <aside class="barre-lecons">
+    <div class="entete-barre">
+      <h2>Contenu du cours</h2>
+      <p>{{ leconsTerminees() }} sur {{ lecons.length }} leçons complétées</p>
+    </div>
+
+    <div class="liste-lecons">
+      @for (lecon of lecons; track lecon.id) {
+        <button type="button" class="lecon" [class.courante]="lecon.courante" [class.verrouillee]="lecon.verrouillee">
+          <div class="icone-lecon">
+            @if (lecon.terminee) {
+              <span class="terminee">✓</span>
+            } @else if (lecon.verrouillee) {
+              <span class="verrou">🔒</span>
+            } @else {
+              <span class="ouverte">○</span>
+            }
+          </div>
+          <div class="texte-lecon">
+            <div class="titre-lecon">{{ lecon.titre }}</div>
+            <div class="duree-lecon">{{ lecon.duree }}</div>
+          </div>
+        </button>
+      }
+    </div>
+  </aside>
+</div>

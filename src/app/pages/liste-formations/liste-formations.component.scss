@@ -1,0 +1,267 @@
+.page-cours {
+  padding: 3rem 0 4rem;
+}
+
+.en-tete {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 2rem;
+}
+
+.en-tete h1 {
+  margin: 0 0 0.5rem;
+  font-size: clamp(2.1rem, 4vw, 3rem);
+  color: #0f172a;
+}
+
+.en-tete p {
+  margin: 0;
+  color: #64748b;
+  font-size: 1.1rem;
+}
+
+.zone-recherche {
+  position: relative;
+  max-width: 28rem;
+  margin-bottom: 1.4rem;
+}
+
+.icone-recherche {
+  position: absolute;
+  left: 1rem;
+  top: 50%;
+  transform: translateY(-50%);
+  color: #64748b;
+}
+
+.zone-recherche input {
+  width: 100%;
+  min-height: 52px;
+  padding: 0.9rem 1rem 0.9rem 3rem;
+  border-radius: 14px;
+  border: 1px solid #e2e8f0;
+  background: #fff;
+  color: #0f172a;
+  outline: none;
+  box-shadow: 0 10px 25px rgba(15, 23, 42, 0.04);
+}
+
+.zone-recherche input:focus {
+  border-color: #06b6d4;
+  box-shadow: 0 0 0 3px rgba(6, 182, 212, 0.15);
+}
+
+.filtres {
+  display: flex;
+  gap: 0.75rem;
+  flex-wrap: wrap;
+  margin-bottom: 2rem;
+}
+
+.filtres button {
+  min-height: 42px;
+  padding: 0.7rem 1rem;
+  border-radius: 12px;
+  border: 1px solid #e2e8f0;
+  background: #fff;
+  color: #0f172a;
+  cursor: pointer;
+}
+
+.filtres button.actif {
+  background: #06b6d4;
+  border-color: #06b6d4;
+  color: #fff;
+}
+
+.grille-cours {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 1.5rem;
+}
+
+.carte-cours {
+  overflow: hidden;
+  border: 1px solid #e2e8f0;
+  border-radius: 20px;
+  background: #fff;
+  box-shadow: 0 10px 30px rgba(15, 23, 42, 0.05);
+  transition: transform 0.2s ease, box-shadow 0.2s ease, border-color 0.2s ease;
+}
+
+.carte-cours:hover {
+  transform: translateY(-4px);
+  border-color: rgba(6, 182, 212, 0.4);
+  box-shadow: 0 20px 40px rgba(15, 23, 42, 0.08);
+}
+
+.visuel-cours {
+  position: relative;
+  min-height: 10rem;
+  padding: 1.5rem;
+  overflow: hidden;
+  background: linear-gradient(135deg, #e0f2fe, #bae6fd);
+}
+
+.halo {
+  position: absolute;
+  inset: 0;
+  background: radial-gradient(circle at 50% 50%, rgba(6, 182, 212, 0.2), transparent 70%);
+}
+
+.contenu-visuel {
+  position: relative;
+  z-index: 1;
+  display: flex;
+  min-height: 7rem;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 0.8rem;
+}
+
+.emoji {
+  font-size: 2.4rem;
+}
+
+.badge-progression {
+  display: inline-flex;
+  align-items: center;
+  padding: 0.35rem 0.8rem;
+  border-radius: 999px;
+  border: 1px solid rgba(6, 182, 212, 0.35);
+  background: rgba(6, 182, 212, 0.16);
+  color: #0891b2;
+  font-size: 0.8rem;
+  font-weight: 700;
+}
+
+.contenu-carte {
+  display: grid;
+  gap: 1rem;
+  padding: 1.5rem;
+}
+
+.meta {
+  display: flex;
+  align-items: center;
+  gap: 0.8rem;
+  margin-bottom: 0.6rem;
+}
+
+.niveau {
+  display: inline-flex;
+  padding: 0.3rem 0.55rem;
+  border-radius: 8px;
+  background: #e0f2fe;
+  color: #06b6d4;
+  font-size: 0.78rem;
+  font-weight: 700;
+}
+
+.note {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.3rem;
+  font-size: 0.92rem;
+}
+
+.etoile {
+  color: #f59e0b;
+}
+
+.contenu-carte h3 {
+  margin: 0 0 0.6rem;
+  font-size: 1.2rem;
+  color: #0f172a;
+}
+
+.contenu-carte p {
+  margin: 0;
+  color: #64748b;
+  line-height: 1.6;
+}
+
+.informations {
+  display: flex;
+  gap: 1rem;
+  flex-wrap: wrap;
+  color: #64748b;
+  font-size: 0.92rem;
+}
+
+.bloc-progression {
+  display: grid;
+  gap: 0.8rem;
+}
+
+.barre-progression {
+  height: 8px;
+  overflow: hidden;
+  border-radius: 999px;
+  background: #f1f5f9;
+}
+
+.barre-remplie {
+  height: 100%;
+  border-radius: inherit;
+  background: linear-gradient(90deg, #06b6d4, #0ea5e9);
+}
+
+.bouton-principal,
+.bouton-secondaire {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 100%;
+  min-height: 44px;
+  border-radius: 12px;
+  font-weight: 700;
+}
+
+.bouton-principal {
+  background: #06b6d4;
+  color: #fff;
+}
+
+.bouton-secondaire {
+  border: 1px solid #e2e8f0;
+  background: #fff;
+  color: #0f172a;
+}
+
+.etat-vide {
+  grid-column: 1 / -1;
+  padding: 3rem 1.5rem;
+  border: 1px dashed #cbd5e1;
+  border-radius: 20px;
+  background: #fff;
+  text-align: center;
+}
+
+.etat-vide h2 {
+  margin: 0 0 0.7rem;
+  color: #0f172a;
+}
+
+.etat-vide p {
+  margin: 0;
+  color: #64748b;
+}
+
+@media (max-width: 1100px) {
+  .grille-cours {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+@media (max-width: 760px) {
+  .page-cours {
+    padding: 2rem 0 3rem;
+  }
+
+  .grille-cours {
+    grid-template-columns: 1fr;
+  }
+}

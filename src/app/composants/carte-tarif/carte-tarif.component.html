@@ -1,0 +1,9 @@
+<article class="carte">
+  <h3>{{ nom }}</h3>
+  <p class="prix">{{ prix }}</p>
+  <ul>
+    @for (avantage of avantages; track avantage) {
+      <li>{{ avantage }}</li>
+    }
+  </ul>
+</article>

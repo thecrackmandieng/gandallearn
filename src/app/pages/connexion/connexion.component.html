@@ -1,0 +1,75 @@
+<section class="page-connexion conteneur">
+  <div class="carte-connexion">
+    <div class="entete">
+      <h2>Bon retour</h2>
+      <p>Connectez-vous pour continuer votre formation</p>
+    </div>
+
+    <div class="acces-demo">
+      <div class="titre-demo">Accès de démonstration</div>
+
+      <button type="button" class="compte-demo" (click)="remplirCompte('admin@gandallearn.com', 'Admin123!')">
+        <strong>Admin</strong>
+        <span>admin&#64;gandallearn.com / Admin123!</span>
+      </button>
+
+      <button type="button" class="compte-demo" (click)="remplirCompte('etudiant@gandallearn.com', 'Etudiant123!')">
+        <strong>Étudiant</strong>
+        <span>etudiant&#64;gandallearn.com / Etudiant123!</span>
+      </button>
+    </div>
+
+    <form [formGroup]="formulaireConnexion" (ngSubmit)="soumettre()" class="formulaire">
+      <div class="champ">
+        <label for="email">Email</label>
+        <div class="controle">
+          <span class="icone">✉</span>
+          <input
+            id="email"
+            type="email"
+            formControlName="email"
+            placeholder="vous@exemple.com"
+            required
+          />
+        </div>
+      </div>
+
+      <div class="champ">
+        <label for="motDePasse">Mot de passe</label>
+        <div class="controle">
+          <span class="icone">🔒</span>
+          <input
+            id="motDePasse"
+            type="password"
+            formControlName="motDePasse"
+            placeholder="••••••••"
+            required
+          />
+        </div>
+      </div>
+
+      <div class="options">
+        <label class="case">
+          <input type="checkbox" formControlName="seSouvenir" />
+          <span>Se souvenir de moi</span>
+        </label>
+
+        <a routerLink="/connexion" class="lien">Mot de passe oublié ?</a>
+      </div>
+
+      <button type="submit" class="bouton-principal">
+        Se connecter
+        <span>→</span>
+      </button>
+
+      @if (messageErreur) {
+        <div class="message-erreur">{{ messageErreur }}</div>
+      }
+    </form>
+
+    <div class="pied">
+      <span>Vous n'avez pas de compte ? </span>
+      <a routerLink="/inscription" class="lien">S'inscrire</a>
+    </div>
+  </div>
+</section>

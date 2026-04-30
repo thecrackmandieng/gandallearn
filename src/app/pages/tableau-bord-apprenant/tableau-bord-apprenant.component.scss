@@ -1,0 +1,347 @@
+.page-dashboard {
+  display: grid;
+  gap: 1.5rem;
+  background: #f8fafc;
+}
+
+.banniere {
+  position: relative;
+  overflow: hidden;
+  border-radius: 24px;
+  background: linear-gradient(135deg, #06b6d4, #0ea5e9);
+  color: #fff;
+  box-shadow: 0 16px 36px rgba(6, 182, 212, 0.2);
+}
+
+.halo {
+  position: absolute;
+  inset: 0;
+  background: radial-gradient(circle at 50% 50%, rgba(255, 255, 255, 0.12), transparent 70%);
+}
+
+.contenu-banniere {
+  position: relative;
+  z-index: 1;
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 1rem;
+  padding: 2rem;
+}
+
+.contenu-banniere h1 {
+  margin: 0 0 0.5rem;
+}
+
+.contenu-banniere p {
+  margin: 0;
+  color: rgba(255, 255, 255, 0.92);
+  font-size: 1.05rem;
+}
+
+.niveau {
+  text-align: right;
+}
+
+.niveau span {
+  display: block;
+  color: rgba(255, 255, 255, 0.8);
+  font-size: 0.9rem;
+}
+
+.niveau strong {
+  font-size: 1.6rem;
+}
+
+.grille-indicateurs,
+.grille-analyse,
+.grille-cours,
+.grille-bas {
+  display: grid;
+  gap: 1rem;
+}
+
+.grille-indicateurs {
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+}
+
+.grille-analyse {
+  grid-template-columns: minmax(0, 2fr) minmax(320px, 1fr);
+}
+
+.grille-cours,
+.grille-bas {
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+}
+
+.grille-bas {
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+}
+
+.carte,
+.carte-indicateur {
+  padding: 1.5rem;
+  border: 1px solid #e2e8f0;
+  border-radius: 20px;
+  background: #fff;
+  box-shadow: 0 10px 30px rgba(15, 23, 42, 0.05);
+}
+
+.haut-indicateur {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 1rem;
+}
+
+.icone {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 3rem;
+  height: 3rem;
+  border-radius: 14px;
+  font-size: 1.3rem;
+}
+
+.valeur {
+  font-size: 2rem;
+  font-weight: 800;
+}
+
+.libelle {
+  color: #0f172a;
+  font-weight: 600;
+}
+
+.sous-texte {
+  margin-top: 0.25rem;
+  color: #64748b;
+  font-size: 0.9rem;
+}
+
+.entete-carte,
+.entete-section,
+.ligne-progression,
+.haut-cours,
+.haut-lab {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+}
+
+.entete-carte {
+  margin-bottom: 1rem;
+}
+
+.entete-carte h3,
+.entete-section h3 {
+  margin: 0;
+  color: #0f172a;
+}
+
+.entete-carte span {
+  color: #64748b;
+  font-size: 0.9rem;
+}
+
+.graphique-activite {
+  display: grid;
+  grid-template-columns: repeat(7, minmax(0, 1fr));
+  gap: 1rem;
+  min-height: 16rem;
+  align-items: end;
+}
+
+.colonne-activite {
+  display: grid;
+  justify-items: center;
+  gap: 0.5rem;
+}
+
+.zone-barre {
+  display: flex;
+  align-items: end;
+  width: 100%;
+  max-width: 3rem;
+  height: 12rem;
+  border-radius: 16px 16px 0 0;
+  background: #f1f5f9;
+  overflow: hidden;
+}
+
+.barre-activite {
+  width: 100%;
+  border-radius: 16px 16px 0 0;
+  background: #06b6d4;
+}
+
+.jour {
+  color: #0f172a;
+  font-weight: 600;
+}
+
+.heures,
+.infos-cours p,
+.date-realisation {
+  color: #64748b;
+  font-size: 0.88rem;
+}
+
+.liste-competences,
+.liste-realisations,
+.liste-labs {
+  display: grid;
+  gap: 0.9rem;
+}
+
+.competence,
+.realisation,
+.lab {
+  display: grid;
+  gap: 0.45rem;
+}
+
+.barre-progression {
+  height: 8px;
+  overflow: hidden;
+  border-radius: 999px;
+  background: #f1f5f9;
+}
+
+.barre-remplie {
+  height: 100%;
+  border-radius: inherit;
+  background: linear-gradient(90deg, #06b6d4, #0ea5e9);
+}
+
+.lien {
+  color: #06b6d4;
+  font-weight: 700;
+}
+
+.cours h4,
+.titre-realisation {
+  margin: 0;
+  color: #0f172a;
+  font-weight: 700;
+}
+
+.badges {
+  display: flex;
+  gap: 0.5rem;
+  flex-wrap: wrap;
+  margin-bottom: 0.7rem;
+}
+
+.badge-niveau,
+.badge-etat,
+.badge-difficulte {
+  display: inline-flex;
+  padding: 0.3rem 0.6rem;
+  border-radius: 8px;
+  font-size: 0.78rem;
+  font-weight: 700;
+}
+
+.badge-niveau {
+  background: #e0f2fe;
+  color: #06b6d4;
+}
+
+.badge-etat {
+  background: #dcfce7;
+  color: #15803d;
+}
+
+.badge-difficulte {
+  background: #fef3c7;
+  color: #a16207;
+}
+
+.badge-difficulte.difficile {
+  background: #fee2e2;
+  color: #b91c1c;
+}
+
+.action-jouer,
+.action-verrouillee {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 2.8rem;
+  height: 2.8rem;
+  border-radius: 12px;
+}
+
+.action-jouer {
+  background: #06b6d4;
+  color: #fff;
+}
+
+.action-verrouillee {
+  background: #f1f5f9;
+  color: #64748b;
+}
+
+.progression-cours,
+.objectif {
+  margin-top: 1rem;
+}
+
+.pourcentage {
+  color: #06b6d4;
+  font-weight: 700;
+}
+
+.realisation,
+.lab {
+  padding: 1rem;
+  border: 1px solid #e2e8f0;
+  border-radius: 14px;
+  background: #f8fafc;
+}
+
+.realisation {
+  grid-template-columns: auto 1fr;
+  align-items: center;
+  gap: 1rem;
+}
+
+.icone-realisation {
+  font-size: 1.8rem;
+}
+
+.bouton-lab {
+  width: 100%;
+  min-height: 44px;
+  margin-top: 1rem;
+  border: 0;
+  border-radius: 12px;
+  background: #06b6d4;
+  color: #fff;
+  font-weight: 700;
+  cursor: pointer;
+}
+
+@media (max-width: 1100px) {
+  .grille-indicateurs,
+  .grille-analyse,
+  .grille-cours,
+  .grille-bas {
+    grid-template-columns: 1fr;
+  }
+}
+
+@media (max-width: 760px) {
+  .contenu-banniere,
+  .entete-section {
+    flex-direction: column;
+    align-items: flex-start;
+  }
+
+  .graphique-activite {
+    gap: 0.5rem;
+  }
+}

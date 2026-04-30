@@ -1,0 +1,186 @@
+<section class="page-mentors">
+  <div class="entete">
+    <div>
+      <h1>Gestion des mentors</h1>
+      <p>Gérer l'équipe de mentors et leur accompagnement</p>
+    </div>
+    <button type="button" class="bouton-ajout" (click)="ouvrirModal()">
+      ＋ Ajouter un mentor
+    </button>
+  </div>
+
+  <div class="grille-stats">
+    <article class="carte-stat">
+      <div class="icone-stat cyan">👥</div>
+      <div class="valeur cyan">{{ statistiques().total }}</div>
+      <div class="libelle">Total mentors</div>
+    </article>
+    <article class="carte-stat">
+      <div class="icone-stat vert">✅</div>
+      <div class="valeur vert">{{ statistiques().actifs }}</div>
+      <div class="libelle">Actifs</div>
+    </article>
+    <article class="carte-stat">
+      <div class="icone-stat violet">🏆</div>
+      <div class="valeur violet">{{ statistiques().totalEtudiants }}</div>
+      <div class="libelle">Étudiants accompagnés</div>
+    </article>
+    <article class="carte-stat">
+      <div class="icone-stat orange">★</div>
+      <div class="valeur orange">{{ statistiques().noteMoyenne }}</div>
+      <div class="libelle">Note moyenne</div>
+    </article>
+  </div>
+
+  <div class="zone-filtres">
+    <div class="champ-recherche">
+      <span class="icone">⌕</span>
+      <input
+        type="text"
+        [ngModel]="recherche()"
+        (ngModelChange)="recherche.set($event)"
+        placeholder="Rechercher un mentor..."
+      />
+    </div>
+
+    <select [ngModel]="filtreStatut()" (ngModelChange)="filtreStatut.set($event)">
+      <option value="tous">Tous les statuts</option>
+      <option value="actif">Actifs</option>
+      <option value="en-conge">En congé</option>
+      <option value="inactif">Inactifs</option>
+    </select>
+
+    <select [ngModel]="filtreSpecialisation()" (ngModelChange)="filtreSpecialisation.set($event)">
+      <option value="toutes">Toutes les spécialisations</option>
+      <option value="Systèmes & Réseaux">Systèmes & Réseaux</option>
+      <option value="Cybersécurité">Cybersécurité</option>
+      <option value="Cloud & DevOps">Cloud & DevOps</option>
+    </select>
+  </div>
+
+  <div class="grille-mentors">
+    @for (mentor of mentorsFiltres(); track mentor.id) {
+      <article class="carte-mentor">
+        <div class="haut-carte">
+          <div class="identite">
+            <div class="avatar">{{ mentor.avatar }}</div>
+            <div>
+              <h2>{{ mentor.nom }}</h2>
+              <p>{{ mentor.specialisation }}</p>
+            </div>
+          </div>
+          <button type="button" class="action-plus">⋮</button>
+        </div>
+
+        <div class="statut">
+          <span class="pastille-statut" [class.actif]="mentor.statut === 'actif'" [class.en-conge]="mentor.statut === 'en-conge'" [class.inactif]="mentor.statut === 'inactif'">
+            {{ etiquetteStatut(mentor.statut) }}
+          </span>
+        </div>
+
+        <div class="grille-mini-stats">
+          <div class="mini-stat">
+            <strong>{{ mentor.etudiants }}</strong>
+            <span>Étudiants</span>
+          </div>
+          <div class="mini-stat">
+            <strong>{{ mentor.sessions }}</strong>
+            <span>Sessions</span>
+          </div>
+          <div class="mini-stat">
+            <strong>★ {{ mentor.note }}</strong>
+            <span>Note</span>
+          </div>
+        </div>
+
+        <div class="bloc-tags">
+          <div class="titre-bloc">Expertises</div>
+          <div class="liste-tags">
+            @for (expertise of mentor.expertises; track expertise) {
+              <span class="tag cyan">{{ expertise }}</span>
+            }
+          </div>
+        </div>
+
+        <div class="bloc-tags">
+          <div class="titre-bloc">Certifications</div>
+          <div class="liste-tags">
+            @for (certification of mentor.certifications; track certification) {
+              <span class="tag violet">{{ certification }}</span>
+            }
+          </div>
+        </div>
+
+        <div class="pied-carte">
+          <div class="meta-arrivee">📅 {{ mentor.dateArrivee }}</div>
+          <div class="actions">
+            <button type="button" title="Modifier">✏️</button>
+            <button type="button" title="Messages">💬</button>
+            <button type="button" title="Supprimer" class="danger">🗑️</button>
+          </div>
+        </div>
+      </article>
+    } @empty {
+      <div class="etat-vide">
+        Aucun mentor ne correspond aux filtres actuels.
+      </div>
+    }
+  </div>
+</section>
+
+@if (afficherModal()) {
+  <div class="overlay-modal" (click)="fermerModal()">
+    <div class="modal" (click)="$event.stopPropagation()">
+      <div class="entete-modal">
+        <h2>Ajouter un nouveau mentor</h2>
+      </div>
+
+      <div class="contenu-modal">
+        <div class="grille-deux">
+          <div>
+            <label>Nom complet</label>
+            <input type="text" placeholder="Ex: Sophie Laurent" />
+          </div>
+          <div>
+            <label>Email</label>
+            <input type="email" placeholder="sophie@gandallearn.com" />
+          </div>
+        </div>
+
+        <div>
+          <label>Spécialisation</label>
+          <select>
+            <option>Systèmes & Réseaux</option>
+            <option>Cybersécurité</option>
+            <option>Cloud & DevOps</option>
+          </select>
+        </div>
+
+        <div>
+          <label>Expertises (séparées par des virgules)</label>
+          <input type="text" placeholder="Ex: Cybersécurité, Pentest, OSCP" />
+        </div>
+
+        <div>
+          <label>Certifications (séparées par des virgules)</label>
+          <input type="text" placeholder="Ex: OSCP, CEH, CISSP" />
+        </div>
+
+        <div>
+          <label>Années d'expérience</label>
+          <input type="text" placeholder="Ex: 10 ans" />
+        </div>
+
+        <div>
+          <label>Biographie</label>
+          <textarea rows="4" placeholder="Présentation du mentor..."></textarea>
+        </div>
+      </div>
+
+      <div class="pied-modal">
+        <button type="button" class="secondaire" (click)="fermerModal()">Annuler</button>
+        <button type="button" class="primaire" (click)="fermerModal()">Ajouter le mentor</button>
+      </div>
+    </div>
+  </div>
+}

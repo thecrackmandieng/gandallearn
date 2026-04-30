@@ -1,1 +1,56 @@
-/* You can add global styles to this file, and also import other style files */
+:root {
+  color-scheme: light;
+  --couleur-fond: #f8fafc;
+  --couleur-fond-secondaire: #e0f2fe;
+  --couleur-surface: #ffffff;
+  --couleur-surface-claire: rgba(255, 255, 255, 0.8);
+  --couleur-texte: #0f172a;
+  --couleur-texte-secondaire: #64748b;
+  --couleur-accent: #06b6d4;
+  --couleur-accent-fonce: #0ea5e9;
+  --couleur-chaude: #f59e0b;
+  --couleur-bordure: #e2e8f0;
+  --ombre-carte: 0 20px 50px rgba(15, 23, 42, 0.08);
+  --rayon-grand: 28px;
+  --rayon-moyen: 18px;
+  --conteneur: min(1180px, calc(100vw - 2rem));
+  font-family: "Segoe UI", "Helvetica Neue", sans-serif;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  margin: 0;
+  min-width: 320px;
+  background: var(--couleur-fond);
+  color: var(--couleur-texte);
+}
+
+body::before {
+  content: '';
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+  background: linear-gradient(180deg, rgba(6, 182, 212, 0.04), transparent 18%);
+}
+
+a {
+  color: inherit;
+  text-decoration: none;
+}
+
+button,
+a {
+  transition: transform 0.2s ease, opacity 0.2s ease, background-color 0.2s ease, border-color 0.2s ease;
+}
+
+button:hover,
+a:hover {
+  transform: translateY(-1px);
+}

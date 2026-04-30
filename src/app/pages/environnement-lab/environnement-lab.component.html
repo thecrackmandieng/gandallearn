@@ -1,0 +1,104 @@
+<div class="page-lab">
+  <section class="zone-lab">
+    <div class="entete-lab">
+      <a class="retour" [routerLink]="['/apprenant/lecteur-formation', idCours()]">← Retour au cours</a>
+
+      <div class="haut-entete">
+        <div>
+          <h1>Lab de scan réseau</h1>
+          <p>Pratiquez les techniques de reconnaissance réseau</p>
+        </div>
+
+        <div class="actions-entete">
+          <div class="statut" [class.en-cours]="statutLab() === 'en-cours'" [class.arrete]="statutLab() === 'arrete'" [class.complete]="statutLab() === 'complete'">
+            <span class="point"></span>
+            <span>
+              {{
+                statutLab() === 'en-cours'
+                  ? 'En cours'
+                  : statutLab() === 'arrete'
+                    ? 'Arrêté'
+                    : 'Complété'
+              }}
+            </span>
+          </div>
+          <button type="button" class="bouton-reset" (click)="reinitialiserLab()">⟲</button>
+        </div>
+      </div>
+    </div>
+
+    <div class="terminal">
+      <div class="lignes-terminal">
+        @for (ligne of sortieTerminal(); track $index) {
+          <div class="ligne" [class.erreur]="ligne.includes('introuvable') || ligne.includes('error')">
+            @if (ligne.startsWith('$')) {
+              <span>
+                <span class="cyan">root&#64;cyberlearn</span><span class="gris">:</span><span class="bleu">~</span><span class="gris">$</span>{{ ligne.substring(1) }}
+              </span>
+            } @else {
+              <span>{{ ligne }}</span>
+            }
+          </div>
+        }
+      </div>
+
+      <form class="ligne-commande" (ngSubmit)="executerCommande()">
+        <span class="cyan">root&#64;cyberlearn</span>
+        <span class="gris">:</span>
+        <span class="bleu">~</span>
+        <span class="gris">$</span>
+        <input
+          type="text"
+          [ngModel]="commande()"
+          (ngModelChange)="commande.set($event)"
+          name="commande"
+          autocomplete="off"
+        />
+        <span class="curseur" [class.visible]="curseurVisible()"></span>
+      </form>
+    </div>
+
+    <div class="barre-controles">
+      <div class="actions-lab">
+        <button type="button" class="demarrer" (click)="demarrerLab()">▶ Démarrer le lab</button>
+        <button type="button" class="arreter" (click)="arreterLab()">■ Arrêter le lab</button>
+      </div>
+      <div class="temps">Temps restant : {{ tempsRestant() }}</div>
+    </div>
+  </section>
+
+  <aside class="barre-droite">
+    <div class="bloc-sidebar">
+      <h2>Objectifs du lab</h2>
+      <p>Complétez toutes les tâches pour terminer le lab</p>
+    </div>
+
+    <div class="liste-taches">
+      @for (tache of taches(); track tache.id) {
+        <article class="tache">
+          <div class="icone-tache">
+            @if (tache.terminee) {
+              <span class="terminee">✓</span>
+            } @else {
+              <span class="non-terminee"></span>
+            }
+          </div>
+          <div class="texte-tache" [class.barree]="tache.terminee">{{ tache.titre }}</div>
+        </article>
+      }
+    </div>
+
+    <div class="bloc-sidebar indices">
+      <h3>Indices</h3>
+      <div class="liste-indices">
+        <p>• Utilisez `nmap` pour scanner le réseau cible</p>
+        <p>• Essayez différents types de scan `-sT`, `-sS`, `-sV`</p>
+        <p>• Documentez tous les ports et services ouverts</p>
+      </div>
+    </div>
+
+    <div class="bloc-submit">
+      <button type="button" class="soumettre" (click)="soumettreLab()">Soumettre le lab</button>
+    </div>
+  </aside>
+</div>

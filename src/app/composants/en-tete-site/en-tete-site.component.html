@@ -1,0 +1,17 @@
+<header class="en-tete">
+  <div class="conteneur barre">
+    <a class="marque" routerLink="/">GandalLearn</a>
+
+    <nav class="navigation-principale" aria-label="Navigation principale">
+      @for (lien of liens; track lien.route) {
+        <a
+          [routerLink]="lien.route"
+          routerLinkActive="actif"
+          [routerLinkActiveOptions]="{ exact: lien.route === '/' }"
+        >
+          {{ lien.label }}
+        </a>
+      }
+    </nav>
+  </div>
+</header>

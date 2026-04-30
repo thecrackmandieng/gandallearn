@@ -1,0 +1,93 @@
+<section class="page-profil">
+  <div class="entete">
+    <h1>Profil</h1>
+    <p>Gérez votre compte et consultez votre progression</p>
+  </div>
+
+  <div class="grille-principale">
+    <div class="colonne-gauche">
+      <article class="carte bloc-profil">
+        <div class="en-tete-profil">
+          <div class="avatar">👤</div>
+          <h2>Alex Dupont</h2>
+          <p>Étudiant en sécurité</p>
+        </div>
+
+        <div class="infos">
+          <div>✉ alex.dupont&#64;exemple.com</div>
+          <div>📅 Inscrit en janvier 2026</div>
+        </div>
+
+        <button type="button" class="bouton-secondaire">Modifier le profil</button>
+      </article>
+
+      <article class="carte bloc-stats">
+        <h3>Statistiques rapides</h3>
+        <div class="liste-stats">
+          @for (stat of statistiques; track stat.libelle) {
+            <div class="ligne-stat">
+              <div class="gauche-stat">
+                <span class="icone" [style.color]="stat.couleur">{{ stat.icone }}</span>
+                <span class="libelle">{{ stat.libelle }}</span>
+              </div>
+              <strong [style.color]="stat.couleur">{{ stat.valeur }}</strong>
+            </div>
+          }
+        </div>
+      </article>
+    </div>
+
+    <div class="colonne-droite">
+      <article class="carte">
+        <h3>Activité d'apprentissage</h3>
+        <div class="graphique">
+          @for (item of activiteMensuelle; track item.mois) {
+            <div class="colonne-graphique">
+              <div class="barre-wrapper">
+                <div class="barre" [style.height.%]="(item.heures / maxHeures()) * 100"></div>
+              </div>
+              <div class="mois">{{ item.mois }}</div>
+              <div class="heures">{{ item.heures }}h</div>
+            </div>
+          }
+        </div>
+      </article>
+
+      <article class="carte">
+        <h3>Réalisations récentes</h3>
+        <div class="grille-realisations">
+          @for (realisation of realisations; track realisation.id) {
+            <div class="realisation">
+              <div class="icone-realisation">{{ realisation.icone }}</div>
+              <div>
+                <h4>{{ realisation.titre }}</h4>
+                <p>{{ realisation.date }}</p>
+              </div>
+            </div>
+          }
+        </div>
+      </article>
+
+      <article class="carte">
+        <div class="entete-objectifs">
+          <h3>Objectifs actuels</h3>
+          <button type="button" class="lien">Ajouter un objectif</button>
+        </div>
+
+        <div class="liste-objectifs">
+          @for (item of objectifs; track item.objectif) {
+            <div class="objectif">
+              <div class="ligne-objectif">
+                <span>{{ item.objectif }}</span>
+                <span class="pourcentage">{{ item.progression }}%</span>
+              </div>
+              <div class="barre-progression">
+                <div class="barre-remplie" [style.width.%]="item.progression"></div>
+              </div>
+            </div>
+          }
+        </div>
+      </article>
+    </div>
+  </div>
+</section>

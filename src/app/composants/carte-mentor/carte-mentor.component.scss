@@ -1,0 +1,10 @@
+.carte {
+  padding: 1.2rem;
+  border-radius: var(--rayon-moyen);
+  border: 1px solid var(--couleur-bordure);
+  background: var(--couleur-surface);
+}
+
+p {
+  color: var(--couleur-texte-secondaire);
+}

@@ -1,0 +1,32 @@
+.barre-laterale {
+  padding: 1.25rem;
+  border: 1px solid var(--couleur-bordure);
+  background: var(--couleur-surface);
+  border-radius: var(--rayon-grand);
+  box-shadow: var(--ombre-carte);
+}
+
+.titre {
+  margin-top: 0;
+  color: var(--couleur-accent);
+  text-transform: uppercase;
+  letter-spacing: 0.12em;
+  font-size: 0.82rem;
+}
+
+nav {
+  display: grid;
+  gap: 0.5rem;
+}
+
+a {
+  padding: 0.8rem 0.95rem;
+  border-radius: 14px;
+  color: var(--couleur-texte-secondaire);
+}
+
+a.actif,
+a:hover {
+  color: var(--couleur-texte);
+  background: rgba(255, 255, 255, 0.05);
+}

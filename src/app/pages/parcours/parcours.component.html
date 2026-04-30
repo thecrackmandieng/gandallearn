@@ -1,0 +1,47 @@
+<section class="page-section conteneur">
+  <div class="entete-page">
+    <span>Parcours de formation</span>
+    <h1>Des trajectoires progressives reliees a des metiers concrets de l'IT.</h1>
+    <p>
+      Chaque parcours combine videos courtes, labs pratiques, quiz, projets portfolio et validation des competences.
+    </p>
+  </div>
+
+  <div class="liste-cartes">
+    @for (parcours of catalogue.parcours; track parcours.id) {
+      <article class="carte-page">
+        <p class="niveau">{{ parcours.niveau }}</p>
+        <h2>{{ parcours.titre }}</h2>
+        <p>{{ parcours.objectif }}</p>
+
+        <div class="bloc-infos">
+          <div>
+            <h3>Public vise</h3>
+            <p>{{ parcours.public }}</p>
+          </div>
+          <div>
+            <h3>Competences</h3>
+            <ul>
+              @for (competence of parcours.competences; track competence) {
+                <li>{{ competence }}</li>
+              }
+            </ul>
+          </div>
+        </div>
+
+        <div>
+          <h3>Modules</h3>
+          <div class="modules">
+            @for (module of parcours.modules; track module.titre) {
+              <article class="module">
+                <strong>{{ module.titre }}</strong>
+                <span>{{ module.duree }}</span>
+                <p>{{ module.format }}</p>
+              </article>
+            }
+          </div>
+        </div>
+      </article>
+    }
+  </div>
+</section>

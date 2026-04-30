@@ -1,0 +1,32 @@
+<section class="page-section conteneur">
+  <div class="entete-page">
+    <span>Domaines principaux</span>
+    <h1>Trois piliers techniques pour aller des fondamentaux a l'expertise.</h1>
+    <p>
+      Les contenus sont organises pour couvrir l'administration, la securite offensive et defensive ainsi que le cloud moderne.
+    </p>
+  </div>
+
+  <div class="grille-domaines">
+    @for (domaine of catalogue.domaines; track domaine.id) {
+      <article class="carte-domaine">
+        <h2>{{ domaine.titre }}</h2>
+        <p>{{ domaine.description }}</p>
+
+        <h3>Outils et technologies</h3>
+        <ul>
+          @for (outil of domaine.outils; track outil) {
+            <li>{{ outil }}</li>
+          }
+        </ul>
+
+        <h3>Debouches</h3>
+        <ul>
+          @for (debouche of domaine.debouches; track debouche) {
+            <li>{{ debouche }}</li>
+          }
+        </ul>
+      </article>
+    }
+  </div>
+</section>

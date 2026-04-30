@@ -1,0 +1,173 @@
+@if (parcoursActuel(); as parcours) {
+  <div class="page-detail">
+    <section class="hero-detail" [style.--couleur-parcours]="parcours.couleur">
+      <div class="grille-fond"></div>
+
+      <div class="conteneur contenu-hero">
+        <a class="lien-retour" routerLink="/">← Retour à l'accueil</a>
+
+        <div class="grille-hero">
+          <div>
+            <div class="icone-principale">{{ parcours.emoji }}</div>
+            <h1>{{ parcours.nom }}</h1>
+            <p class="sous-titre">{{ parcours.sousTitre }}</p>
+            <p class="description">{{ parcours.description }}</p>
+
+            <div class="grille-infos">
+              <article class="info">
+                <span class="etiquette">Niveau</span>
+                <strong>{{ parcours.niveau }}</strong>
+              </article>
+              <article class="info">
+                <span class="etiquette">Durée</span>
+                <strong>{{ parcours.duree }}</strong>
+              </article>
+              <article class="info">
+                <span class="etiquette">Étudiants</span>
+                <strong>{{ parcours.etudiants }} inscrits</strong>
+              </article>
+              <article class="info">
+                <span class="etiquette">Note</span>
+                <strong>{{ parcours.note }}/5 ({{ parcours.avis }} avis)</strong>
+              </article>
+            </div>
+          </div>
+
+          <aside class="panneau-certifications">
+            <h2>Certifications incluses</h2>
+            <div class="grille-certifications">
+              @for (certification of parcours.certifications; track certification) {
+                <div class="carte-certification">🏆 {{ certification }}</div>
+              }
+            </div>
+            <a class="bouton-blanc" href="#tarifs">Voir les forfaits →</a>
+          </aside>
+        </div>
+      </div>
+    </section>
+
+    <section class="section">
+      <div class="conteneur">
+        <div class="entete-section centre">
+          <h2>Programme de formation</h2>
+          <p>{{ parcours.modules.length }} modules complets pour une expertise complète</p>
+        </div>
+
+        <div class="liste-modules">
+          @for (module of parcours.modules; track module.titre; let index = $index) {
+            <article class="carte-module">
+              <div class="numero-module" [style.background]="parcours.couleur">{{ index + 1 }}</div>
+              <div class="contenu-module">
+                <div class="haut-module">
+                  <h3>{{ module.titre }}</h3>
+                  <div class="meta-module">
+                    <span>🎥 {{ module.lecons }} leçons</span>
+                    <span>🕒 {{ module.duree }}</span>
+                  </div>
+                </div>
+                <div class="liste-sujets">
+                  @for (sujet of module.sujets; track sujet) {
+                    <span>{{ sujet }}</span>
+                  }
+                </div>
+              </div>
+            </article>
+          }
+        </div>
+      </div>
+    </section>
+
+    <section class="section section-grise">
+      <div class="conteneur">
+        <div class="entete-section centre">
+          <h2>Compétences acquises</h2>
+          <p>Ce que vous saurez faire à la fin de ce parcours</p>
+        </div>
+
+        <div class="grille-competences">
+          @for (competence of parcours.competences; track competence) {
+            <article class="carte-competence">
+              <span class="check" [style.color]="parcours.couleur">✓</span>
+              <span>{{ competence }}</span>
+            </article>
+          }
+        </div>
+      </div>
+    </section>
+
+    <section class="section" id="tarifs">
+      <div class="conteneur">
+        <div class="entete-section centre">
+          <h2>Choisissez votre formule</h2>
+          <p>Avec ou sans accompagnement personnalisé</p>
+        </div>
+
+        <div class="grille-tarifs">
+          @for (formule of formules; track formule.nom) {
+            <article class="carte-tarif" [class.mise-en-avant]="formule.miseEnAvant" [style.border-color]="formule.miseEnAvant ? parcours.couleur : null">
+              @if (formule.badge) {
+                <div class="badge-tarif" [style.background]="parcours.couleur">✨ {{ formule.badge }}</div>
+              }
+
+              <div class="entete-tarif">
+                <h3>{{ formule.nom }}</h3>
+                <p>{{ formule.description }}</p>
+                <div class="prix">
+                  <strong [style.color]="parcours.couleur">{{ formule.prix }}</strong>
+                  <span>{{ formule.periode }}</span>
+                </div>
+              </div>
+
+              <div class="liste-fonctionnalites">
+                @for (fonctionnalite of formule.fonctionnalites; track fonctionnalite) {
+                  <div class="fonctionnalite">
+                    <span class="check" [style.color]="parcours.couleur">✓</span>
+                    <span>{{ fonctionnalite }}</span>
+                  </div>
+                }
+              </div>
+
+              <a
+                class="bouton-tarif"
+                routerLink="/inscription"
+                [class.secondaire]="!formule.miseEnAvant"
+                [style.background]="formule.miseEnAvant ? parcours.couleur : null"
+                [style.border-color]="!formule.miseEnAvant ? parcours.couleur : null"
+                [style.color]="!formule.miseEnAvant ? parcours.couleur : '#ffffff'"
+              >
+                {{ formule.bouton }}
+              </a>
+            </article>
+          }
+        </div>
+
+        <div class="bloc-garantie">
+          <div class="ligne-garantie">
+            <span class="check vert">✓</span>
+            <strong>Garantie satisfait ou remboursé 30 jours</strong>
+          </div>
+          <div class="ligne-contact">
+            <span [style.color]="parcours.couleur">💬</span>
+            <span>Une question ? Contactez-nous</span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section section-cta" [style.--couleur-parcours]="parcours.couleur">
+      <div class="conteneur centre">
+        <h2>Prêt à commencer votre parcours ?</h2>
+        <p>Rejoignez {{ parcours.etudiants }} étudiants et transformez votre carrière en {{ parcours.duree }}</p>
+        <div class="actions-finales">
+          <a class="bouton-blanc" routerLink="/inscription">S'inscrire maintenant</a>
+          <a class="bouton-transparent" routerLink="/formations">Explorer les cours</a>
+        </div>
+      </div>
+    </section>
+  </div>
+} @else {
+  <section class="etat-non-trouve conteneur">
+    <h1>Parcours non trouvé</h1>
+    <a routerLink="/" class="retour">Retour à l'accueil</a>
+  </section>
+}

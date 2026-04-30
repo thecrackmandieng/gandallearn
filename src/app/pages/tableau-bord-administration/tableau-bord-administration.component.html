@@ -1,0 +1,171 @@
+@if (ongletActif() === 'cours') {
+  <app-administration-formations />
+} @else if (ongletActif() === 'mentors') {
+  <app-administration-mentors />
+} @else {
+  <section class="page-admin">
+    <div>
+      <h1>Tableau de bord Administration</h1>
+      <p class="sous-titre">Vue d'ensemble de la plateforme GandalLearn</p>
+
+      <div class="onglets">
+        <button type="button" [class.actif]="ongletActif() === 'vue-ensemble'" (click)="changerOnglet('vue-ensemble')">
+          📊 Vue d'ensemble
+        </button>
+        <button type="button" [class.actif]="ongletActif() === 'cours'" (click)="changerOnglet('cours')">
+          📘 Gestion des cours
+        </button>
+        <button type="button" [class.actif]="ongletActif() === 'mentors'" (click)="changerOnglet('mentors')">
+          🎓 Gestion des mentors
+        </button>
+      </div>
+    </div>
+
+    <div class="grille-indicateurs">
+      @for (indicateur of indicateurs; track indicateur.label) {
+        <article class="carte-indicateur">
+          <div class="haut-indicateur">
+            <div class="icone-indicateur" [style.background]="indicateur.fond" [style.color]="indicateur.couleur">
+              {{ indicateur.icone }}
+            </div>
+            <span class="variation">{{ indicateur.variation }}</span>
+          </div>
+          <div class="valeur-indicateur" [style.color]="indicateur.couleur">{{ indicateur.valeur }}</div>
+          <div class="libelle-indicateur">{{ indicateur.label }}</div>
+          <div class="sous-texte">{{ indicateur.sousTexte }}</div>
+        </article>
+      }
+    </div>
+
+    <section class="bloc">
+      <div class="entete-bloc">
+        <h2>Notifications</h2>
+      </div>
+      <div class="grille-alertes">
+        @for (alerte of alertes; track alerte.message) {
+          <article class="alerte" [class.warning]="alerte.type === 'warning'" [class.info]="alerte.type === 'info'" [class.success]="alerte.type === 'success'">
+            <div class="icone-alerte">{{ alerte.emoji }}</div>
+            <div>
+              <div class="message-alerte">{{ alerte.message }}</div>
+              <div class="heure-alerte">{{ alerte.heure }}</div>
+            </div>
+          </article>
+        }
+      </div>
+    </section>
+
+    <div class="grille-analytique">
+      <section class="bloc">
+        <h2>Inscriptions et revenus</h2>
+        <div class="faux-graphique">
+          <div class="barres-combinees">
+            @for (point of inscriptionEtRevenus; track point.mois) {
+              <div class="colonne-mois">
+                <div class="zone-barres">
+                  <div class="barre revenus" [style.height.%]="(point.revenus / maxRevenus()) * 100"></div>
+                  <div class="barre etudiants" [style.height.%]="(point.etudiants / maxEtudiants()) * 100"></div>
+                </div>
+                <span>{{ point.mois }}</span>
+              </div>
+            }
+          </div>
+          <div class="legende">
+            <div><span class="pastille cyan"></span>Étudiants</div>
+            <div><span class="pastille vert"></span>Revenus (€)</div>
+          </div>
+        </div>
+      </section>
+
+      <section class="bloc">
+        <h2>Répartition des certifications</h2>
+        <div class="pie-factice">
+          <div class="cercle-total">
+            <strong>{{ totalCertifications() }}</strong>
+            <span>certifications</span>
+          </div>
+        </div>
+        <div class="liste-certifications">
+          @for (item of repartitionCertifications; track item.nom) {
+            <div class="ligne-certification">
+              <div class="gauche-certification">
+                <span class="pastille" [style.background]="item.couleur"></span>
+                <span>{{ item.nom }}</span>
+              </div>
+              <strong [style.color]="item.couleur">{{ item.valeur }}</strong>
+            </div>
+          }
+        </div>
+      </section>
+    </div>
+
+    <section class="bloc">
+      <h2>Performance des cours</h2>
+      <div class="liste-performance">
+        @for (cours of performanceCours; track cours.cours) {
+          <div class="ligne-performance">
+            <div class="nom-performance">{{ cours.cours }}</div>
+            <div class="graphique-performance">
+              <div class="barre-performance fond">
+                <div class="barre-performance inscrits" [style.width.%]="(cours.inscrits / maxPerformance()) * 100"></div>
+              </div>
+              <div class="barre-performance fond">
+                <div class="barre-performance completes" [style.width.%]="(cours.completes / maxPerformance()) * 100"></div>
+              </div>
+            </div>
+            <div class="meta-performance">
+              <span>{{ cours.inscrits }} inscrits</span>
+              <span>{{ cours.completes }} complétés</span>
+              <span>★ {{ cours.note }}</span>
+            </div>
+          </div>
+        }
+      </div>
+    </section>
+
+    <div class="grille-bas">
+      <section class="bloc">
+        <h2>Top 5 des cours</h2>
+        <div class="liste-top-cours">
+          @for (cours of topCours; track cours.nom; let index = $index) {
+            <article class="ligne-top-cours">
+              <div class="rang">{{ index + 1 }}</div>
+              <div class="corps-top-cours">
+                <div class="nom-top-cours">{{ cours.nom }}</div>
+                <div class="meta-top-cours">
+                  <span>👥 {{ cours.etudiants }}</span>
+                  <span class="croissance">{{ cours.croissance }}</span>
+                </div>
+              </div>
+              <div class="revenus-top-cours">{{ cours.revenus }}</div>
+            </article>
+          }
+        </div>
+      </section>
+
+      <section class="bloc">
+        <div class="entete-bloc entre-deux">
+          <h2>Utilisateurs récents</h2>
+          <button type="button" class="lien-secondaire">Voir tout</button>
+        </div>
+        <div class="liste-utilisateurs">
+          @for (utilisateur of utilisateursRecents; track utilisateur.email) {
+            <article class="ligne-utilisateur">
+              <div class="avatar">👤</div>
+              <div class="corps-utilisateur">
+                <div class="nom-utilisateur">{{ utilisateur.nom }}</div>
+                <div class="email-utilisateur">{{ utilisateur.email }}</div>
+              </div>
+              <div class="meta-utilisateur">
+                <div class="plan" [class.premium]="utilisateur.plan === 'Premium'" [class.pro]="utilisateur.plan === 'Pro'" [class.free]="utilisateur.plan === 'Free'">
+                  {{ utilisateur.plan }}
+                </div>
+                <div class="rejoint">{{ utilisateur.rejoint }}</div>
+              </div>
+              <button type="button" class="action-plus">⋮</button>
+            </article>
+          }
+        </div>
+      </section>
+    </div>
+  </section>
+}

@@ -1,0 +1,84 @@
+<section class="page-cours conteneur">
+  <div class="en-tete">
+    <div>
+      <h1>Cours</h1>
+      <p>Parcourez et inscrivez-vous aux cours de sécurité</p>
+    </div>
+  </div>
+
+  <div class="zone-recherche">
+    <span class="icone-recherche">⌕</span>
+    <input
+      type="text"
+      [(ngModel)]="recherche"
+      placeholder="Rechercher des cours..."
+    />
+  </div>
+
+  <div class="filtres">
+    @for (niveau of niveaux; track niveau) {
+      <button
+        type="button"
+        [class.actif]="filtreActif() === niveau"
+        (click)="definirFiltre(niveau)"
+      >
+        {{ niveau }}
+      </button>
+    }
+  </div>
+
+  <div class="grille-cours">
+    @for (cours of coursFiltres(); track cours.id) {
+      <article class="carte-cours">
+        <div class="visuel-cours">
+          <div class="halo"></div>
+          <div class="contenu-visuel">
+            <div class="emoji">🛡️</div>
+            @if (cours.inscrit && cours.progression > 0) {
+              <div class="badge-progression">{{ cours.progression }}% Complété</div>
+            }
+          </div>
+        </div>
+
+        <div class="contenu-carte">
+          <div>
+            <div class="meta">
+              <span class="niveau">{{ cours.niveau }}</span>
+              <div class="note">
+                <span class="etoile">★</span>
+                <span>{{ cours.note }}</span>
+              </div>
+            </div>
+            <h3>{{ cours.titre }}</h3>
+            <p>{{ cours.description }}</p>
+          </div>
+
+          <div class="informations">
+            <div>🕒 {{ cours.duree }}</div>
+            <div>👥 {{ cours.etudiants }}</div>
+          </div>
+
+          @if (cours.inscrit && cours.progression > 0) {
+            <div class="bloc-progression">
+              <div class="barre-progression">
+                <div class="barre-remplie" [style.width.%]="cours.progression"></div>
+              </div>
+              <a class="bouton-principal" [routerLink]="['/apprenant/lecteur-formation', cours.id]">
+                ▶ Continuer
+              </a>
+            </div>
+          } @else {
+            <button type="button" class="bouton-secondaire">
+              {{ cours.inscrit ? 'Commencer le cours' : "S'inscrire" }}
+            </button>
+          }
+        </div>
+      </article>
+    } @empty {
+      <div class="etat-vide">
+        <h2>Aucun cours trouvé</h2>
+        <p>Essaie un autre mot-clé ou change le filtre de niveau.</p>
+      </div>
+    }
+  </div>
+</section>

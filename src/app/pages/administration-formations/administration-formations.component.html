@@ -1,0 +1,175 @@
+<section class="page-admin">
+  <div class="entete">
+    <div>
+      <h1>Gestion des cours</h1>
+      <p>Créer, modifier et gérer tous les cours de la plateforme</p>
+    </div>
+    <button type="button" class="bouton-ajout" (click)="ouvrirModal()">
+      ＋ Ajouter un cours
+    </button>
+  </div>
+
+  <div class="grille-stats">
+    <article class="carte-stat">
+      <div class="icone-stat cyan">📘</div>
+      <div class="valeur cyan">{{ statistiques().total }}</div>
+      <div class="libelle">Total des cours</div>
+    </article>
+    <article class="carte-stat">
+      <div class="icone-stat vert">👁️</div>
+      <div class="valeur vert">{{ statistiques().publies }}</div>
+      <div class="libelle">Publiés</div>
+    </article>
+    <article class="carte-stat">
+      <div class="icone-stat orange">✏️</div>
+      <div class="valeur orange">{{ statistiques().brouillons }}</div>
+      <div class="libelle">Brouillons</div>
+    </article>
+    <article class="carte-stat">
+      <div class="icone-stat violet">👥</div>
+      <div class="valeur violet">{{ statistiques().totalEtudiants }}</div>
+      <div class="libelle">Total étudiants</div>
+    </article>
+  </div>
+
+  <div class="zone-filtres">
+    <div class="champ-recherche">
+      <span class="icone">⌕</span>
+      <input
+        type="text"
+        [ngModel]="recherche()"
+        (ngModelChange)="recherche.set($event)"
+        placeholder="Rechercher un cours ou un instructeur..."
+      />
+    </div>
+
+    <select [ngModel]="filtreStatut()" (ngModelChange)="filtreStatut.set($event)">
+      <option value="tous">Tous les statuts</option>
+      <option value="publie">Publiés</option>
+      <option value="brouillon">Brouillons</option>
+      <option value="archive">Archivés</option>
+    </select>
+
+    <select [ngModel]="filtreCategorie()" (ngModelChange)="filtreCategorie.set($event)">
+      <option value="toutes">Toutes les catégories</option>
+      <option value="Systèmes & Réseaux">Systèmes & Réseaux</option>
+      <option value="Cybersécurité">Cybersécurité</option>
+      <option value="Cloud & DevOps">Cloud & DevOps</option>
+    </select>
+  </div>
+
+  <div class="tableau-wrapper">
+    <table class="tableau-cours">
+      <thead>
+        <tr>
+          <th>Cours</th>
+          <th>Catégorie</th>
+          <th>Niveau</th>
+          <th>Étudiants</th>
+          <th>Note</th>
+          <th>Prix</th>
+          <th>Statut</th>
+          <th>Actions</th>
+        </tr>
+      </thead>
+      <tbody>
+        @for (cours of coursFiltres(); track cours.id) {
+          <tr>
+            <td>
+              <div class="bloc-cours">
+                <div class="titre-cours">{{ cours.titre }}</div>
+                <div class="meta-cours">
+                  <span>👤 {{ cours.instructeur }}</span>
+                  <span>🕒 {{ cours.duree }}</span>
+                  <span>{{ cours.derniereMiseAJour }}</span>
+                </div>
+              </div>
+            </td>
+            <td><span class="texte-secondaire">{{ cours.categorie }}</span></td>
+            <td>
+              <span class="pastille-niveau" [class.debutant]="cours.niveau === 'Débutant'" [class.intermediaire]="cours.niveau === 'Intermédiaire'" [class.avance]="cours.niveau === 'Avancé'">
+                {{ cours.niveau }}
+              </span>
+            </td>
+            <td class="centre">{{ cours.etudiants }}</td>
+            <td class="centre">
+              <span class="note">★ {{ cours.note }}</span>
+            </td>
+            <td class="centre prix">{{ cours.prix }}€</td>
+            <td class="centre">
+              <span class="pastille-statut" [class.publie]="cours.statut === 'publie'" [class.brouillon]="cours.statut === 'brouillon'" [class.archive]="cours.statut === 'archive'">
+                {{ etiquetteStatut(cours.statut) }}
+              </span>
+            </td>
+            <td>
+              <div class="actions">
+                <button type="button" title="Voir">👁️</button>
+                <button type="button" title="Modifier">✏️</button>
+                <button type="button" title="Supprimer" class="danger">🗑️</button>
+                <button type="button" title="Plus">⋮</button>
+              </div>
+            </td>
+          </tr>
+        } @empty {
+          <tr>
+            <td colspan="8" class="etat-vide">
+              Aucun cours ne correspond aux filtres actuels.
+            </td>
+          </tr>
+        }
+      </tbody>
+    </table>
+  </div>
+</section>
+
+@if (afficherModal()) {
+  <div class="overlay-modal" (click)="fermerModal()">
+    <div class="modal" (click)="$event.stopPropagation()">
+      <div class="entete-modal">
+        <h2>Ajouter un nouveau cours</h2>
+      </div>
+
+      <div class="contenu-modal">
+        <div>
+          <label>Titre du cours</label>
+          <input type="text" placeholder="Ex: Introduction à la cybersécurité" />
+        </div>
+
+        <div>
+          <label>Catégorie</label>
+          <select>
+            <option>Systèmes & Réseaux</option>
+            <option>Cybersécurité</option>
+            <option>Cloud & DevOps</option>
+          </select>
+        </div>
+
+        <div class="grille-deux">
+          <div>
+            <label>Niveau</label>
+            <select>
+              <option>Débutant</option>
+              <option>Intermédiaire</option>
+              <option>Avancé</option>
+            </select>
+          </div>
+
+          <div>
+            <label>Prix (€)</label>
+            <input type="number" placeholder="49" />
+          </div>
+        </div>
+
+        <div>
+          <label>Description</label>
+          <textarea rows="4" placeholder="Description détaillée du cours..."></textarea>
+        </div>
+      </div>
+
+      <div class="pied-modal">
+        <button type="button" class="secondaire" (click)="fermerModal()">Annuler</button>
+        <button type="button" class="primaire" (click)="fermerModal()">Créer le cours</button>
+      </div>
+    </div>
+  </div>
+}

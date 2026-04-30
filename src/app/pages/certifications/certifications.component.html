@@ -1,0 +1,112 @@
+<section class="page-certifications">
+  <div class="entete">
+    <h1>Certifications</h1>
+    <p>Suivez votre progression et téléchargez vos certificats</p>
+  </div>
+
+  @if (certificationObtenue(); as certification) {
+    <article class="certification-majeure">
+      <div class="halo"></div>
+
+      <div class="contenu-certification">
+        <div class="gauche">
+          <div class="bloc-titre">
+            <div class="icone-principale">🏆</div>
+            <div>
+              <h2>{{ certification.nom }}</h2>
+              <div class="date-obtention">📅 Obtenu le {{ certification.date }}</div>
+            </div>
+          </div>
+
+          <div class="infos-certificat">
+            <div>
+              <div class="etiquette">Score</div>
+              <div class="valeur-score">{{ certification.score }}%</div>
+            </div>
+            <div>
+              <div class="etiquette">ID du certificat</div>
+              <div class="identifiant">{{ certification.identifiant }}</div>
+            </div>
+          </div>
+
+          <div class="actions">
+            <button type="button" class="primaire">⬇ Télécharger le certificat</button>
+            <button type="button" class="secondaire">↗ Partager</button>
+          </div>
+        </div>
+
+        <div class="visuel-certificat">
+          🏅
+        </div>
+      </div>
+    </article>
+  }
+
+  <section>
+    <h3>Toutes les certifications</h3>
+
+    <div class="liste-certifications">
+      @for (certification of certifications; track certification.id) {
+        <article class="carte-certification">
+          <div class="haut-carte">
+            <div class="bloc-gauche">
+              <div class="icone-carte" [class.obtenue]="certification.statut === 'obtenue'" [class.en-cours]="certification.statut === 'en-cours'">
+                🏆
+              </div>
+
+              <div class="contenu-carte">
+                <div class="ligne-titre">
+                  <h4>{{ certification.nom }}</h4>
+
+                  @if (certification.statut === 'obtenue') {
+                    <span class="badge badge-obtenue">✓ Obtenu</span>
+                  }
+
+                  @if (certification.statut === 'en-cours') {
+                    <span class="badge badge-en-cours">En cours</span>
+                  }
+                </div>
+
+                @if (certification.statut === 'obtenue') {
+                  <div class="meta">
+                    <span>Score : {{ certification.score }}%</span>
+                    <span>•</span>
+                    <span>{{ certification.date }}</span>
+                  </div>
+                }
+
+                @if (certification.statut === 'en-cours') {
+                  <div class="progression">
+                    <div class="ligne-progression">
+                      <span>{{ certification.coursCompletes }} sur {{ certification.coursRequis }} cours requis complétés</span>
+                      <span class="pourcentage">{{ certification.progression }}%</span>
+                    </div>
+                    <div class="barre-progression">
+                      <div class="barre-remplie" [style.width.%]="certification.progression"></div>
+                    </div>
+                  </div>
+                }
+
+                @if (certification.statut === 'disponible') {
+                  <p class="description">
+                    Complétez {{ certification.coursRequis }} cours requis pour obtenir cette certification
+                  </p>
+                }
+              </div>
+            </div>
+
+            @if (certification.statut === 'obtenue') {
+              <button type="button" class="action action-neutre">Voir</button>
+            }
+            @if (certification.statut === 'en-cours') {
+              <button type="button" class="action action-primaire">Continuer</button>
+            }
+            @if (certification.statut === 'disponible') {
+              <button type="button" class="action action-neutre">Commencer</button>
+            }
+          </div>
+        </article>
+      }
+    </div>
+  </section>
+</section>

@@ -1,0 +1,11 @@
+.carte {
+  padding: 1.4rem;
+  border-radius: var(--rayon-grand);
+  border: 1px solid var(--couleur-bordure);
+  background: var(--couleur-surface);
+}
+
+.prix {
+  font-size: 1.7rem;
+  font-weight: 800;
+}

@@ -1,0 +1,62 @@
+<section class="page-inscription conteneur">
+  <div class="carte-inscription">
+    <div class="entete">
+      <h2>Créer un compte</h2>
+      <p>Commencez votre parcours en cybersécurité</p>
+    </div>
+
+    <form [formGroup]="formulaire" (ngSubmit)="soumettre()" class="formulaire">
+      <div class="champ">
+        <label for="nom">Nom complet</label>
+        <div class="controle">
+          <span class="icone">👤</span>
+          <input
+            id="nom"
+            type="text"
+            formControlName="nom"
+            placeholder="Jean Dupont"
+            required
+          />
+        </div>
+      </div>
+
+      <div class="champ">
+        <label for="email">Email</label>
+        <div class="controle">
+          <span class="icone">✉</span>
+          <input
+            id="email"
+            type="email"
+            formControlName="email"
+            placeholder="vous@exemple.com"
+            required
+          />
+        </div>
+      </div>
+
+      <div class="champ">
+        <label for="motDePasse">Mot de passe</label>
+        <div class="controle">
+          <span class="icone">🔒</span>
+          <input
+            id="motDePasse"
+            type="password"
+            formControlName="motDePasse"
+            placeholder="••••••••"
+            required
+          />
+        </div>
+      </div>
+
+      <button type="submit" class="bouton-principal">
+        Créer un compte
+        <span>→</span>
+      </button>
+    </form>
+
+    <div class="pied">
+      <span>Vous avez déjà un compte ? </span>
+      <a routerLink="/connexion" class="lien">Se connecter</a>
+    </div>
+  </div>
+</section>

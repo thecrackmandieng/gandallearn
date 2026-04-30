@@ -1,0 +1,148 @@
+<section class="page-dashboard">
+  <div class="banniere">
+    <div class="halo"></div>
+    <div class="contenu-banniere">
+      <div>
+        <h1>Bonjour, Alex ! 👋</h1>
+        <p>Vous avez complété 2 cours ce mois-ci. Continuez comme ça !</p>
+      </div>
+      <div class="niveau">
+        <span>Votre niveau</span>
+        <strong>Intermédiaire</strong>
+      </div>
+    </div>
+  </div>
+
+  <div class="grille-indicateurs">
+    @for (indicateur of indicateurs; track indicateur.libelle) {
+      <article class="carte-indicateur">
+        <div class="haut-indicateur">
+          <div class="icone" [style.background]="indicateur.fond" [style.color]="indicateur.couleur">{{ indicateur.icone }}</div>
+          <div class="valeur" [style.color]="indicateur.couleur">{{ indicateur.valeur }}</div>
+        </div>
+        <div class="libelle">{{ indicateur.libelle }}</div>
+        <div class="sous-texte">{{ indicateur.sousTexte }}</div>
+      </article>
+    }
+  </div>
+
+  <div class="grille-analyse">
+    <article class="carte analyse-large">
+      <div class="entete-carte">
+        <h3>Activité hebdomadaire</h3>
+        <span>Total: 21.5 heures</span>
+      </div>
+      <div class="graphique-activite">
+        @for (point of activiteData; track point.date) {
+          <div class="colonne-activite">
+            <div class="zone-barre">
+              <div class="barre-activite" [style.height.%]="(point.heures / maxActivite()) * 100"></div>
+            </div>
+            <span class="jour">{{ point.date }}</span>
+            <span class="heures">{{ point.heures }}h</span>
+          </div>
+        }
+      </div>
+    </article>
+
+    <article class="carte">
+      <h3>Compétences</h3>
+      <div class="liste-competences">
+        @for (competence of competences; track competence.sujet) {
+          <div class="competence">
+            <div class="ligne-competence">
+              <span>{{ competence.sujet }}</span>
+              <strong>{{ competence.valeur }}%</strong>
+            </div>
+            <div class="barre-progression">
+              <div class="barre-remplie" [style.width.%]="competence.valeur"></div>
+            </div>
+          </div>
+        }
+      </div>
+    </article>
+  </div>
+
+  <section>
+    <div class="entete-section">
+      <h3>Mes cours actifs</h3>
+      <a routerLink="/formations" class="lien">Voir tous les cours →</a>
+    </div>
+    <div class="grille-cours">
+      @for (coursItem of cours; track coursItem.id) {
+        <article class="carte cours">
+          <div class="haut-cours">
+            <div class="infos-cours">
+              <div class="badges">
+                <span class="badge-niveau">{{ coursItem.niveau }}</span>
+                @if (coursItem.statut === 'en-cours') {
+                  <span class="badge-etat">En cours</span>
+                }
+              </div>
+              <h4>{{ coursItem.titre }}</h4>
+              <p>{{ coursItem.heures }}</p>
+            </div>
+
+            @if (coursItem.statut === 'verrouille') {
+              <div class="action-verrouillee">🔒</div>
+            } @else {
+              <a class="action-jouer" [routerLink]="['/apprenant/lecteur-formation', coursItem.id]">▶</a>
+            }
+          </div>
+
+          @if (coursItem.statut !== 'verrouille') {
+            <div class="progression-cours">
+              <div class="ligne-progression">
+                <span>Progression</span>
+                <span class="pourcentage">{{ coursItem.progression }}%</span>
+              </div>
+              <div class="barre-progression">
+                <div class="barre-remplie" [style.width.%]="coursItem.progression"></div>
+              </div>
+            </div>
+          }
+        </article>
+      }
+    </div>
+  </section>
+
+  <div class="grille-bas">
+    <article class="carte">
+      <div class="entete-carte simple">
+        <h3>Réalisations récentes</h3>
+      </div>
+      <div class="liste-realisations">
+        @for (realisation of realisations; track realisation.id) {
+          <div class="realisation">
+            <div class="icone-realisation">{{ realisation.icone }}</div>
+            <div>
+              <div class="titre-realisation">{{ realisation.titre }}</div>
+              <div class="date-realisation">{{ realisation.date }}</div>
+            </div>
+          </div>
+        }
+      </div>
+      <a routerLink="/apprenant/profil" class="lien bas">Voir toutes les réalisations →</a>
+    </article>
+
+    <article class="carte">
+      <div class="entete-carte simple">
+        <h3>Labs à venir</h3>
+      </div>
+      <div class="liste-labs">
+        @for (lab of labsAVenir; track lab.id) {
+          <div class="lab">
+            <div class="haut-lab">
+              <div class="titre-realisation">{{ lab.titre }}</div>
+              <span class="badge-difficulte" [class.difficile]="lab.difficulte === 'Difficile'">
+                {{ lab.difficulte }}
+              </span>
+            </div>
+            <div class="date-realisation">🕒 {{ lab.heure }}</div>
+          </div>
+        }
+      </div>
+      <button type="button" class="bouton-lab">Planifier un lab</button>
+    </article>
+  </div>
+</section>
